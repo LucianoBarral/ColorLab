@@ -58,7 +58,7 @@ export function PixelInspector(props: { op: ColorOp; pixel: Vec3 | null; coords:
           </p>
         </Notice>
       )}
-      <div className="calc-lines" aria-label="Conta passo a passo">
+      <div className="calc-lines" tabIndex={0} role="region" aria-label="Conta passo a passo">
         {[0, 1, 2].map((i) => (
           <div key={i}>
             <span className={'ch-' + 'rgb'[i]}>{CH[i]}′</span> ={' '}

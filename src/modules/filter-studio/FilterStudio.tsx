@@ -38,6 +38,9 @@ const FILTER_OPTIONS: { value: FilterId; label: string }[] = [
 ];
 type Tab = 'inspector' | 'properties' | 'composition' | 'classification';
 const CH = ['R', 'G', 'B'] as const;
+/** Constante de módulo: um array novo a cada renderização mudaria a dependência do useMemo e
+ *  dispararia o processamento em ciclo (defeito encontrado pelos testes E2E). */
+const ZERO_B: Vec3 = [0, 0, 0];
 
 export function FilterStudio() {
   const { source, preview } = useImage();
@@ -52,7 +55,7 @@ export function FilterStudio() {
 
   const def = filter === 'custom' ? null : FILTERS[filter];
   const baseA: Mat3 = def ? def.A : custom;
-  const baseB: Vec3 = def ? def.b : [0, 0, 0];
+  const baseB: Vec3 = def ? def.b : ZERO_B;
   const space = linearSpace ? 'linear-rgb' : 'srgb-encoded';
   const op = useMemo(() => filterOp(baseA, baseB, t, space), [baseA, baseB, t, space]);
   const eff = useMemo(() => withIntensity(baseA, baseB, t), [baseA, baseB, t]);
@@ -227,7 +230,7 @@ export function FilterStudio() {
 
             <div className="card stack">
               <h2 className="card-title">Como a matriz modifica R, G e B</h2>
-              <div className="calc-lines">
+              <div className="calc-lines" tabIndex={0} role="region" aria-label="Equações de cada canal">
                 {[0, 1, 2].map((i) => (
                   <div key={i}>
                     <span className={'ch-' + 'rgb'[i]}>{CH[i]}′</span> ={' '}

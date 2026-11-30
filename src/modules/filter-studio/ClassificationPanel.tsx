@@ -43,7 +43,7 @@ export function ClassificationPanel({ b, name }: { A: Mat3; b: Vec3; name: strin
           transformação é afim.
         </p>
       </div>
-      <div className="table-scroll">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="Classificação das operações">
         <table className="data">
           <thead>
             <tr>

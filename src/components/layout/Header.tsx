@@ -44,7 +44,7 @@ export function Header({ route }: { route: Route }) {
   return (
     <header className="header">
       <div className="container header-inner">
-        <a className="brand" href={ROUTES.home} aria-label="ColorLab — página inicial">
+        <a className="brand" href={ROUTES.home}>
           <Logo />
           <span>ColorLab</span>
           <small>Transformações Lineares e Percepção das Cores</small>

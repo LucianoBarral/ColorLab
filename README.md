@@ -12,8 +12,8 @@ Aplicação web educativa que mostra, de forma visual e interativa, como transfo
 |---|---|---|
 | 1. Planejamento | ✅ Aprovada | [docs/01-planejamento.md](docs/01-planejamento.md) |
 | 2. Fundamentação matemática | ✅ Aprovada | [docs/02-fundamentacao-matematica.md](docs/02-fundamentacao-matematica.md) · [referências](docs/03-referencias.md) · [dados](docs/data/) |
-| 3. Desenvolvimento | 🟡 Concluída, aguardando aprovação | este README |
-| 4. Integração e testes | ⚪ Não iniciada | — |
+| 3. Desenvolvimento | ✅ Aprovada | este README |
+| 4. Integração e testes | 🟡 Concluída, aguardando aprovação | [docs/04-testes.md](docs/04-testes.md) |
 | 5. Publicação (GitHub Pages) | ⚪ Não iniciada | — |
 | 6. Preparação para apresentação | ⚪ Não iniciada | — |
 
@@ -31,6 +31,8 @@ Requer Node.js 20 ou superior.
 npm install
 npm run dev        # servidor de desenvolvimento
 npm test           # testes do núcleo matemático (Vitest + fast-check)
+npx playwright install   # uma vez: baixa os navegadores de teste
+npm run test:e2e   # build + testes no Chromium, Firefox, WebKit e celular
 npm run build      # versão de produção em dist/
 npm run preview    # serve a versão de produção em http://localhost:4173/ColorLab/
 ```

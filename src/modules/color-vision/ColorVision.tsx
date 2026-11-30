@@ -127,7 +127,7 @@ export function ColorVision() {
                 ΔE*ab mede a distância entre duas cores no espaço CIELAB (quanto menor, mais parecidas). Os valores abaixo
                 são calculados agora, com o modelo selecionado.
               </p>
-              <div className="table-scroll">
+              <div className="table-scroll" tabIndex={0} role="region" aria-label="Exemplos do cotidiano">
                 <table className="data">
                   <thead>
                     <tr>

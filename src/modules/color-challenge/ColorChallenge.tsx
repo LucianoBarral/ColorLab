@@ -275,7 +275,7 @@ export function ColorChallenge() {
               o contrário. Para uma avaliação, procure um profissional de saúde ocular.
             </p>
           </Notice>
-          <div className="table-scroll">
+          <div className="table-scroll" tabIndex={0} role="region" aria-label="Resultado por placa">
             <table className="data">
               <thead>
                 <tr>
