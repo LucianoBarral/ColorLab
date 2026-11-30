@@ -8,6 +8,11 @@ Aplicação web educativa que mostra, de forma visual e interativa, como transfo
 
 > ⚠️ Ferramenta educativa. As simulações são aproximações computacionais e o Desafio das Cores **não** é um teste clínico nem um diagnóstico.
 
+## Equipe
+
+- Luciano Barral ([@LucianoBarral](https://github.com/LucianoBarral))
+- Guilherme Pires ([@guiwz333](https://github.com/guiwz333))
+
 ## Status do projeto
 
 | Etapa | Situação | Documento |
