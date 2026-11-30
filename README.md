@@ -13,8 +13,8 @@ Aplicação web educativa que mostra, de forma visual e interativa, como transfo
 | 1. Planejamento | ✅ Aprovada | [docs/01-planejamento.md](docs/01-planejamento.md) |
 | 2. Fundamentação matemática | ✅ Aprovada | [docs/02-fundamentacao-matematica.md](docs/02-fundamentacao-matematica.md) · [referências](docs/03-referencias.md) · [dados](docs/data/) |
 | 3. Desenvolvimento | ✅ Aprovada | este README |
-| 4. Integração e testes | 🟡 Concluída, aguardando aprovação | [docs/04-testes.md](docs/04-testes.md) |
-| 5. Publicação (GitHub Pages) | ⚪ Não iniciada | — |
+| 4. Integração e testes | ✅ Aprovada | [docs/04-testes.md](docs/04-testes.md) |
+| 5. Publicação (GitHub Pages) | 🟡 Concluída, aguardando aprovação | [site](https://lucianobarral.github.io/ColorLab/) · [workflow](.github/workflows/deploy.yml) |
 | 6. Preparação para apresentação | ⚪ Não iniciada | — |
 
 ## Módulos
@@ -38,6 +38,10 @@ npm run preview    # serve a versão de produção em http://localhost:4173/Colo
 ```
 
 Para apresentar sem internet: rode `npm run build` e depois `npm run preview` (o servidor é local).
+
+## Publicação
+
+Cada push na `main` dispara o workflow [`deploy.yml`](.github/workflows/deploy.yml), que faz a checagem de tipos, roda os testes do núcleo, gera o build, roda os testes de navegador no Chromium e, só se tudo passar, publica `dist/` no GitHub Pages. Se algum teste falhar, o site continua na versão anterior.
 
 ## Arquitetura
 
