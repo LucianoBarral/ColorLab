@@ -26,9 +26,9 @@ const cspPlugin = (): Plugin => ({
     html.replace('<meta name="color-scheme"', '<meta http-equiv="Content-Security-Policy" content="' + CSP + '" />\n    <meta name="color-scheme"'),
 });
 
-// base '/ColorLab/' = caminho do GitHub Pages (https://<usuário>.github.io/ColorLab/)
+// base '/' = site na raiz do domínio (https://colorlab-edu.pages.dev/)
 export default defineConfig({
-  base: '/ColorLab/',
+  base: '/',
   plugins: [react(), cspPlugin()],
   worker: { format: 'es' },
   test: {

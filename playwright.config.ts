@@ -14,12 +14,12 @@ export default defineConfig({
   workers: 3,
   reporter: [['list']],
   use: {
-    baseURL: 'http://localhost:' + PORT + '/ColorLab/',
+    baseURL: 'http://localhost:' + PORT + '/',
     trace: 'retain-on-failure',
   },
   webServer: {
     command: 'npx vite preview --port ' + PORT + ' --strictPort',
-    url: 'http://localhost:' + PORT + '/ColorLab/',
+    url: 'http://localhost:' + PORT + '/',
     reuseExistingServer: false,
     timeout: 60_000,
   },

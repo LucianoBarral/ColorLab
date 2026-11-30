@@ -61,19 +61,15 @@ export function About() {
             <li>W3C. <em>CSS Color Module Level 4</em> — função de transferência sRGB, conversão para XYZ e CIELAB.</li>
           </ol>
           <p className="faint" style={{ margin: 0 }}>
-            Detalhes, URLs e o que foi usado de cada fonte: <code>docs/03-referencias.md</code> no repositório.
+            Detalhes, URLs e o que foi usado de cada fonte estão na documentação do projeto.
           </p>
         </section>
 
         <section className="card">
           <h2>Privacidade e tecnologia</h2>
-          <p>
+          <p style={{ margin: 0 }}>
             Aplicação estática (Vite, React e TypeScript). As imagens são processadas no navegador, com Canvas 2D, Typed
             Arrays e um Web Worker; nenhuma imagem é enviada a servidores e não há rastreamento.
-          </p>
-          <p style={{ margin: 0 }}>
-            Código-fonte e documentação:{' '}
-            <a href="https://github.com/LucianoBarral/ColorLab" rel="noreferrer">github.com/LucianoBarral/ColorLab</a>
           </p>
         </section>
       </div>
