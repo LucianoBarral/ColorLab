@@ -36,7 +36,7 @@ O ColorLab é uma **ferramenta educativa** de álgebra linear aplicada a cores, 
 | D7 | **Tritanopia no modelo de Machado** | *(Corrigido na Etapa 2.)* Os autores declaram que o modelo **não se destina à tritanopia**: simula apenas tritanomalia, como aproximação. Ver [02 §5.5](02-fundamentacao-matematica.md). | Usar a matriz tritan de Machado **rotulada como aproximação** e documentar a limitação na interface e no README. |
 | D8 | **Formatos de imagem** | HEIC não é decodificado pela maioria dos navegadores; imagens Display P3 / com perfil ICC; orientação EXIF. | `createImageBitmap` (respeita EXIF); `getImageData` com `colorSpace: 'srgb'`; mensagem de erro clara para formatos não suportados; limite de tamanho com aviso. |
 | D9 | **Acessibilidade de um app sobre cor** | Ironia evidente: um app sobre daltonismo não pode depender só de cor. Sliders de comparação e seletores de pixel costumam ser inacessíveis por teclado. | Estados sempre com texto + ícone; slider de comparação com `role="slider"` e setas; inspetor de pixel movível por setas; contraste WCAG 2.2 AA; `prefers-reduced-motion`. |
-| D10 | **GitHub Pages com repositório privado** | No plano gratuito, Pages só publica repositórios **públicos**. O repositório do projeto está **privado** hoje. | Decisão do dono do repositório (ver §12). |
+| D10 | **GitHub Pages com repositório privado** | No plano gratuito, Pages só publica repositórios **públicos**. O repositório `LucianoBarral/ColorLab` está **privado** hoje. | Decisão do dono do repositório (ver §12). |
 | D11 | **Estabilidade na apresentação** | Wi-Fi de auditório falha. | PWA com cache offline + instruções para rodar localmente (`npm run preview`). |
 
 ---
@@ -311,10 +311,10 @@ Tablet/celular: empilhamento vertical (imagem → controles → matriz → expli
 
 ## 12. Hospedagem e publicação
 
-- **Plataforma:** GitHub Pages, via GitHub Actions (`actions/deploy-pages`), disparado a cada push na `main` **somente se lint + testes unitários passarem**.
+- **Plataforma:** Cloudflare Pages (https://colorlab-edu.pages.dev), via GitHub Actions + `wrangler pages deploy`, disparado a cada push na `main` **somente se checagem de tipos, testes unitários e testes de navegador (Chromium) passarem**.
 - **Base path:** `/` (site na raiz de colorlab-edu.pages.dev); rotas por `#hash` (sem problema de 404 em atualização de página).
 - **Offline:** PWA (service worker) + `npm run build && npm run preview` documentado para uso sem internet.
-- **⚠️ Bloqueio a resolver:** o repositório está **privado**. GitHub Pages no plano gratuito exige repositório **público** (ou plano Pro/Team). Opções: tornar o repositório público (recomendado para um projeto educativo aberto) ou usar Cloudflare Pages (aceita repositório privado). Decisão do dono do repositório.
+- **Repositório privado:** resolvido na Etapa 5 publicando no Cloudflare Pages, que aceita repositório privado; o código continua em `LucianoBarral/ColorLab`.
 - **Segurança:** Content-Security-Policy via `<meta>` (sem scripts externos, sem `eval`), nenhuma requisição de rede em tempo de execução.
 
 ---
