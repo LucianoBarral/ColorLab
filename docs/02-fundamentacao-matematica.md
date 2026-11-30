@@ -188,11 +188,70 @@ Interpolar entre matrizes vizinhas dá uma combinação de duas matrizes, logo `
 
 A matemática confirma: a matriz "tritan 1,0" tem **det = 0,236 ≠ 0**. Ela não projeta num plano como as outras duas, ou seja, **não é uma simulação de dicromacia**.
 
-**Decisão (recomendada):** usar a matriz de Machado e **rotular com honestidade**: "Tritan (cone S): tritanomalia; na severidade 100%, aproximação. Os autores do modelo declaram que ele não simula tritanopia completa." Isso cumpre a exigência do enunciado de não inventar matrizes e de usar Machado sempre que possível.
-
-> Alternativa (não adotada): usar Brettel, Viénot & Mollon (1997) só para a tritanopia. O artigo está em periódico pago (JOSA A) e eu não consegui verificar os coeficientes na fonte primária nesta etapa.
-
 Também corrijo a afirmação da Etapa 1 (D7): o que está verificado não é uma "imprecisão reconhecida", e sim que **os autores excluem a tritanopia do escopo do modelo**. A validação experimental do artigo foi feita com o teste Farnsworth-Munsell 100-Hue.
+
+**Decisão aprovada:** a tritanopia usa o modelo de **Brettel, Viénot & Mollon (1997)**. A tritanomalia de Machado sai do app, para não haver duas opções "tritan" confusas.
+
+### 5.6 Tritanopia: Brettel, Viénot & Mollon (1997)
+
+**O modelo (verificado no texto do artigo, Eqs. 6–11).** As cores são representadas no espaço LMS (respostas dos cones L, M e S). Para quem tem tritanopia, o cone S não contribui. O algoritmo substitui o valor S de cada cor pela **projeção, paralela ao eixo S, sobre uma de duas "asas"** (semiplanos). Ambas contêm o eixo neutro OE:
+
+- asa ancorada em **485 nm** (azul-esverdeado);
+- asa ancorada em **660 nm** (vermelho).
+
+As âncoras vêm de um caso de tritanopia adquirida em um olho só, citado pelos autores. Cada asa é o plano por O, E e a âncora A. A equação do plano é `(E × A)·Q' = 0`, que dá `S' = −(a·L + b·M)/c`, com `(a, b, c) = E × A`.
+
+**Regra de escolha da asa.** A tabela do artigo está em imagem e não pôde ser extraída. A regra foi **derivada da geometria descrita no texto**: a projeção é paralela a S, então a cor permanece do mesmo lado do plano que contém OE e o eixo S, cuja normal é `n = E × [0,0,1]`. Ela é projetada na asa cuja âncora está **do mesmo lado**:
+
+```
+se sinal(n · LMS(v)) = sinal(n · LMS(485 nm))  →  T(v) = M_485 · v
+senão                                          →  T(v) = M_660 · v
+```
+
+**Coeficientes para sRGB, calculados nesta etapa.** O artigo dá valores para o monitor CRT específico dos autores (Hitachi CM2086A3SG, Tabela 1), não para sRGB. A cadeia de cálculo é:
+
+1. RGB linear → XYZ: matriz racional da W3C CSS Color 4.
+2. XYZ → LMS: funções dos cones de **Smith & Pokorny (1975)**, que são uma transformação linear do XYZ de Judd-Vos.
+
+   `INTENT:` o artigo usou as funções de Stockman et al. (1993), que não têm conversão linear exata a partir do CIE 1931 XYZ, o sistema que define o sRGB. Smith & Pokorny têm, por definição. Os coeficientes dessa transformação aparecem no CVRL só como imagem de equação. Por isso a matriz foi **recuperada por mínimos quadrados** a partir dos dados tabelados (`sp.csv` contra `ciexyzjv.csv`), com resíduo relativo máximo de 1,2×10⁻⁵ (L), 1,9×10⁻⁵ (M) e 1,3×10⁻⁴ (S). O resíduo maior no S é compatível com a nota do próprio CVRL sobre a função S. Resultado:
+
+   ```
+   L =  0,15515·X + 0,54314·Y − 0,03286·Z
+   M = −0,15515·X + 0,45686·Y + 0,03286·Z      (L + M = Y, verificado)
+   S ∝ Z
+   ```
+3. Âncoras: LMS dos comprimentos de onda de 485 e 660 nm, a partir das funções de Judd-Vos.
+4. `INTENT:` **eixo neutro = branco sRGB (RGB = 1,1,1)**, e não o estímulo equienergético E do artigo. Os autores escolheram E porque era o neutro do equipamento deles. Num monitor sRGB, o branco de adaptação é o D65. Calculado com E, o branco vira `[255, 254, 255]` e o cinza 128 vira `[128, 128, 130]`; com o branco D65, ambos ficam exatos. A diferença máxima entre as duas escolhas nas cores testadas é de 9 níveis (amarelo: B 233 × 242).
+
+Matrizes resultantes (em RGB linear), arquivo [`data/brettel1997_tritan_srgb.json`](data/brettel1997_tritan_srgb.json):
+
+```
+M_485 = [ 0,938300   0,196520  −0,134819 ]      M_660 = [ 1,012813   0,143263  −0,156076 ]
+        [ 0,053779   0,828710   0,117511 ]              [−0,011168   0,875130   0,136039 ]
+        [−0,351024   1,118034   0,232991 ]              [ 0,072897   0,815046   0,112057 ]
+```
+
+**Verificações executadas:**
+
+| Verificação | Resultado |
+|---|---|
+| det(M_485), det(M_660) | ≈ 10⁻¹⁷, ambas **singulares**: projeção num plano, como deve ser numa dicromacia ✅ |
+| Branco e cinzas preservados | `M·[1,1,1] = [1,1,1]` nas duas ✅ |
+| Continuidade na fronteira entre as asas | diferença 1,7×10⁻¹⁶ ✅ (as duas matrizes coincidem sobre o plano divisório) |
+| Verificação cruzada do método: Brettel-protan × Machado-protan 1,0 | vermelho `[107,91,14]` × `[109,95,0]`; verde `[255,238,0]` × `[255,229,0]` ✅ (dois modelos independentes chegam a resultados próximos, o que confirma a cadeia sRGB → LMS) |
+
+### 5.7 Tritanopia é linear? Não: linear por partes
+
+Dentro de cada asa, a transformação é uma matriz. Mas **qual matriz** depende da cor, e isso quebra a linearidade:
+
+| Propriedade | Vale? | Demonstração (calculada) |
+|---|---|---|
+| Homogeneidade `T(kv) = kT(v)`, k ≥ 0 | ✅ | O plano divisório passa pela origem, e multiplicar por k > 0 não troca de lado. Erro = 0. |
+| Aditividade `T(u+v) = T(u)+T(v)` | ❌ | `u` = verde (asa 485) e `v` = vermelho (asa 660): `T(u+v) = [1,156; 0,864; 0,888]`, mas `T(u)+T(v) = [1,209; 0,818; 1,191]` (diferença de 0,30). |
+
+A interface terá essa demonstração no painel "Linear × Afim × Não linear". O Simulador mostra **as duas matrizes** e indica qual delas foi usada no pixel inspecionado.
+
+**Severidade:** o modelo de Brettel descreve só a dicromacia completa. O controle de severidade fica **desativado** na tritanopia, com a explicação ao lado. O enunciado prevê esse caso ("quando o modelo científico adotado oferecer suporte").
 
 ---
 
@@ -268,6 +327,7 @@ A tela exibe uma **contagem real** dos pixels da imagem atual em que as duas via
 | Filtros R/G/B, cinza, sépia, matriz personalizada | **Linear** | `T(v) = A·v`, `T(0) = 0` |
 | Intensidade `(1−t)I + tA` de um filtro linear | **Linear** | Combinação de duas matrizes |
 | Machado `Φ_CVD(s)` (em RGB linear) | **Linear** | `Φ = Γ_normal⁻¹Γ_CVD`; interpolação preserva a linearidade |
+| Tritanopia (Brettel 1997) | **Linear por partes (não linear)** | Duas matrizes escolhidas pela posição da cor; a aditividade falha (§5.7) |
 | Negativo `255 − v` | **Afim** | `T(0) ≠ 0` |
 | Matriz personalizada + vetor `b ≠ 0` | **Afim** | Idem |
 | Clipping para [0, 255] | **Não linear** | `clip(2·200) ≠ 2·clip(200)` |
@@ -352,6 +412,11 @@ Todos os valores abaixo saíram de um script executado nesta etapa. Tolerância 
 | T16 | Lab D65 do branco e do vermelho | `[100, 0, 0]`; `[53,24; 80,09; 67,20]` |
 | T17 | ΔE76 entre `[200,60,60]` e `[110,140,60]` | normal `79,74`; protan `28,53`; deutan `3,30`; tritan `86,75` |
 | T18 | as 33 matrizes de Machado | cada linha soma 1 ± 2×10⁻⁶; severidade 0 = I |
+| T19 | tritanopia: aditividade com `u` = verde linear, `v` = vermelho linear | asas 485 / 660; `T(u+v) = [1,156076; 0,863961; 0,887943]` ≠ `T(u)+T(v) = [1,209333; 0,817542; 1,190931]` |
+| T20 | tritanopia: homogeneidade, k = 0,4 | erro 0 |
+| T21 | tritanopia: det e branco | det ≈ 0 nas duas; `M·[1,1,1] = [1,1,1]` |
+| T22 | tritanopia sRGB 8 bits: `[255,0,0]`, `[0,255,0]`, `[0,0,255]`, `[255,255,255]` | `[255,0,76]`, `[123,235,255]`, `[0,96,133]`, `[255,255,255]` |
+| T23 | continuidade: ponto sobre o plano divisório | `|M_485·v − M_660·v| < 10⁻¹²` |
 
 Além desses, testes baseados em propriedades (fast-check) com milhares de vetores e matrizes aleatórios:
 - `A(u+v) ≈ Au + Av` e `A(kv) ≈ kAv` para qualquer `A`;
@@ -362,5 +427,5 @@ Além desses, testes baseados em propriedades (fast-check) com milhares de vetor
 
 ## 11. Decisões que dependem da sua aprovação
 
-1. **Tritanopia (§5.5):** usar a matriz de Machado rotulada como "tritanomalia; aproximação na severidade máxima", conforme a limitação declarada pelos autores. *(recomendado)*
-2. **Limiares do Desafio (§9.3):** parâmetros de design, ajustáveis na Etapa 4 depois de testar com pessoas.
+1. ~~Tritanopia~~ **decidido:** Brettel 1997 (§5.6–5.7).
+2. **Limiares do Desafio (§9.3):** parâmetros de design, ajustáveis na Etapa 4 depois de testar com pessoas. Com Brettel, o cálculo de ΔE_simulado da tritanopia usa o modelo linear por partes.

@@ -1,0 +1,83 @@
+{
+ "source": {
+  "model": "Brettel, H.; Vi\u00e9not, F.; Mollon, J. D. Computerized simulation of color appearance for dichromats. J. Opt. Soc. Am. A 14(10):2647-2655, 1997.",
+  "paper_url": "http://vision.psychol.cam.ac.uk/jdmollon/papers/Dichromat_simulation.pdf",
+  "cone_fundamentals": "Smith & Pokorny (1975), CVRL http://www.cvrl.org/database/data/cones/sp.csv (quantal, log10), related to Judd-Vos XYZ http://www.cvrl.org/database/data/cmfs/ciexyzjv.csv; XYZ->LMS matrix recovered by least squares (max relative residual L 1.2e-5, M 1.9e-5, S 1.3e-4)",
+  "rgb_to_xyz": "W3C CSS Color 4 sec. 19 (linear sRGB -> XYZ D65, rational form)",
+  "anchors_nm": [
+   485,
+   660
+  ],
+  "neutral": "sRGB white RGB=(1,1,1) instead of the paper's equal-energy E (deviation documented in docs/02 sec. 5.5)",
+  "computed_on": "2026-11-29",
+  "note": "Matrices act on LINEAR RGB. Piecewise linear: choose M_485 if sign(sep_plane_normal_lms . (rgb_to_lms . v)) == anchor_485_side_sign, else M_660."
+ },
+ "neutral": "sRGB white (D65), RGB=(1,1,1)",
+ "rgb_to_lms": [
+  [
+   0.17883881607539923,
+   0.4399987477212582,
+   0.03597572689569643
+  ],
+  [
+   0.03380020132227462,
+   0.2751699521082287,
+   0.03621669529575838
+  ],
+  [
+   0.017748845537561255,
+   0.10945012731438115,
+   0.8728010271480576
+  ]
+ ],
+ "sep_plane_normal_lms": [
+  0.3451868487262617,
+  -0.6548132906923538,
+  0.0
+ ],
+ "anchor_485_side_sign": -1.0,
+ "M_485": [
+  [
+   0.9382995429815322,
+   0.1965197517954618,
+   -0.13481929477699395
+  ],
+  [
+   0.053779214043395675,
+   0.8287098944437352,
+   0.11751089151286909
+  ],
+  [
+   -0.35102418318459094,
+   1.118033620609858,
+   0.2329905625747325
+  ]
+ ],
+ "M_660": [
+  [
+   1.01281330949387,
+   0.1432627862520624,
+   -0.1560760957459319
+  ],
+  [
+   -0.01116830809970911,
+   0.875129611373919,
+   0.13603869672579014
+  ],
+  [
+   0.07289705322005686,
+   0.8150458676477321,
+   0.11205707913221102
+  ]
+ ],
+ "A485_lms": [
+  0.0818344838938454,
+  0.08803558076794865,
+  0.538447501498454
+ ],
+ "A660_lms": [
+  0.05820446855573198,
+  0.0027955351439988476,
+  1.0317480174938971e-05
+ ]
+}

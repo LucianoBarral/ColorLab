@@ -20,7 +20,7 @@ Aplicação web educativa que mostra, de forma visual e interativa, como transfo
 ## Módulos planejados
 
 1. **Estúdio de Filtros** — aplique matrizes aos componentes RGB, edite uma matriz 3×3 ao vivo e veja a conta feita em cada pixel.
-2. **Simulador de Daltonismo** — protanopia, deuteranopia e tritanopia com severidade ajustável (Machado et al., 2009).
+2. **Simulador de Daltonismo** — protanopia e deuteranopia com severidade ajustável (Machado et al., 2009); tritanopia pelo modelo linear por partes de Brettel, Viénot & Mollon (1997).
 3. **Desafio das Cores** — placas de pontos coloridos geradas proceduralmente, inspiradas nas placas de Ishihara.
 
 ## Stack planejada

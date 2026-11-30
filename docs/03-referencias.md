@@ -19,6 +19,17 @@ Somente referências **efetivamente consultadas** neste projeto. Para cada uma: 
 4. **W3C.** *CSS Color Module Level 4*. Candidate Recommendation Draft. <https://www.w3.org/TR/css-color-4/>
    - Usado: §19 "Sample code for color conversions": funções `lin_sRGB` / `gam_sRGB` (função de transferência sRGB), matriz racional sRGB linear → XYZ (D65), constantes ε = 216/24389 e κ = 24389/27 para CIELAB, e cromaticidade D65 (x = 0,3127; y = 0,3290).
 
+5. **BRETTEL, Hans; VIÉNOT, Françoise; MOLLON, John D.** Computerized simulation of color appearance for dichromats. *Journal of the Optical Society of America A*, v. 14, n. 10, p. 2647–2655, out. 1997.
+   - Cópia do autor: <http://vision.psychol.cam.ac.uk/jdmollon/papers/Dichromat_simulation.pdf>
+   - Usado: algoritmo de projeção nas duas asas (Eqs. 6–11), âncoras de 485 e 660 nm para a tritanopia, e linearidade do sinal de vídeo (seção de calibração).
+
+6. **SMITH, V. C.; POKORNY, J.** (1975). Funções dos cones 2°, conforme publicadas pelo **CVRL** (Colour & Vision Research Laboratory, UCL).
+   - Dados: <http://www.cvrl.org/database/data/cones/sp.csv> e notas em <http://www.cvrl.org/database/text/cones/sp.htm>.
+   - Usado: relação linear com o XYZ de Judd-Vos, recuperada por mínimos quadrados.
+
+7. **Funções de igualação de cores CIE 1931 2°, com a modificação de Judd-Vos**, também via CVRL: <http://www.cvrl.org/database/data/cmfs/ciexyzjv.csv>.
+   - Usado: XYZ dos comprimentos de onda das âncoras (485 e 660 nm) e do estímulo equienergético.
+
 ## Normas citadas pelas fontes acima (não consultadas diretamente)
 
 - **IEC 61966-2-1:1999.** *Multimedia systems and equipment — Colour measurement and management — Part 2-1: Default RGB colour space — sRGB.* Norma paga; os valores usados vêm da implementação de referência da W3C (item 4).
