@@ -10,8 +10,8 @@ Aplicação web educativa que mostra, de forma visual e interativa, como transfo
 
 | Etapa | Situação | Documento |
 |---|---|---|
-| 1. Planejamento | 🟡 Aguardando aprovação | [docs/01-planejamento.md](docs/01-planejamento.md) |
-| 2. Fundamentação matemática | ⚪ Não iniciada | — |
+| 1. Planejamento | ✅ Aprovada | [docs/01-planejamento.md](docs/01-planejamento.md) |
+| 2. Fundamentação matemática | 🟡 Aguardando aprovação | [docs/02-fundamentacao-matematica.md](docs/02-fundamentacao-matematica.md) · [referências](docs/03-referencias.md) · [matrizes de Machado](docs/data/machado2009.json) |
 | 3. Desenvolvimento | ⚪ Não iniciada | — |
 | 4. Integração e testes | ⚪ Não iniciada | — |
 | 5. Publicação | ⚪ Não iniciada | — |
