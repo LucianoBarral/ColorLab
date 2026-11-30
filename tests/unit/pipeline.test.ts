@@ -65,3 +65,18 @@ describe('composição × filtros em sequência (T11)', () => {
     expect(countCompositionDifferences([double, half], img, 'srgb-encoded')).toEqual({ differing: 1, total: 3 });
   });
 });
+
+describe('contagem rápida de divergências = contagem de referência', () => {
+  it('mesmo resultado para filtros aleatórios e pixels aleatórios', async () => {
+    const { countCompositionDifferencesFast } = await import('../../src/core/transformations/composition');
+    const b = fc.integer({ min: 0, max: 255 });
+    const filt = fc.constantFrom('red', 'green', 'blue', 'grayscale', 'sepia');
+    fc.assert(fc.property(fc.array(fc.tuple(b, b, b), { minLength: 1, maxLength: 40 }), fc.array(filt, { minLength: 1, maxLength: 3 }), fc.constantFrom('srgb-encoded', 'linear-rgb'), (px, ids, space) => {
+      const img = new Uint8ClampedArray(px.flatMap(([r, g, bb]) => [r, g, bb, 255]));
+      const ops = ids.map((id) => filterOp(FILTERS[id as 'red'].A, [0, 0, 0], 1, space as 'srgb-encoded'));
+      const slow = countCompositionDifferences(ops, img, space as 'srgb-encoded');
+      const fast = countCompositionDifferencesFast(ops, img, space as 'srgb-encoded');
+      return slow.differing === fast.differing && slow.total === fast.total;
+    }));
+  });
+});
