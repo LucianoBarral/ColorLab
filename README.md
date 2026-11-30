@@ -4,6 +4,8 @@
 
 Aplicação web educativa que mostra, de forma visual e interativa, como transformações lineares (matrizes 3×3) modificam as cores de uma imagem, e como diferentes deficiências na visão das cores podem ser simuladas com modelos científicos publicados.
 
+**▶ Acesse:** https://lucianobarral.github.io/ColorLab/
+
 > ⚠️ Ferramenta educativa. As simulações são aproximações computacionais e o Desafio das Cores **não** é um teste clínico nem um diagnóstico.
 
 ## Status do projeto
