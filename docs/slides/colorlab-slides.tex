@@ -1,0 +1,345 @@
+% ColorLab — slides da oficina (30 min). Roteiro completo: docs/05-apresentacao.md no repositório.
+% Todos os números foram calculados com o núcleo do ColorLab (src/core) e conferem com o que o app mostra.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme{Madrid}
+\usepackage[brazil]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{tikz}
+\graphicspath{{../figures/}{figures/}{../img/}}
+
+% Cores do ColorLab (accent #3b4bd8)
+\definecolor{clAccent}{RGB}{59,75,216}
+\definecolor{clSoft}{RGB}{231,233,251}
+\definecolor{clInk}{RGB}{24,24,27}
+\definecolor{clOk}{RGB}{22,128,61}
+\definecolor{clBad}{RGB}{190,30,45}
+\usecolortheme[named=clAccent]{structure}
+\setbeamercolor{block title}{bg=clAccent,fg=white}
+\setbeamercolor{block body}{bg=clSoft,fg=clInk}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[circle]
+
+\newcommand{\swatch}[1]{\tikz[baseline=-0.6ex]\fill[#1,draw=black!40] (0,-0.2) rectangle (0.9,0.45);}
+\newcommand{\ok}{\textcolor{clOk}{\textbf{vale}}}
+\newcommand{\nao}{\textcolor{clBad}{\textbf{não vale}}}
+
+% Cores dos exemplos (valores reais do app)
+\definecolor{semR}{RGB}{220,40,40}
+\definecolor{semG}{RGB}{40,170,80}
+\definecolor{semRd}{RGB}{143,128,30}
+\definecolor{semGd}{RGB}{157,144,87}
+\definecolor{red255}{RGB}{255,0,0}
+\definecolor{protOk}{RGB}{109,95,0}
+\definecolor{protBad}{RGB}{39,29,0}
+\definecolor{tritRed}{RGB}{255,0,76}
+\definecolor{laranja}{RGB}{255,128,0}
+\definecolor{cinza146}{RGB}{146,146,146}
+
+\title[ColorLab]{ColorLab}
+\subtitle{Cada pixel é um vetor, cada filtro é uma matriz}
+\author[Barral e Pires]{Luciano Barral \and Guilherme Pires}
+\institute{Laboratório de Transformações Lineares e Percepção das Cores}
+\date{\texttt{colorlab-edu.pages.dev}}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------- abertura
+\begin{frame}{Uma imagem é uma grade de vetores}
+  \begin{columns}[c]
+    \column{0.5\textwidth}
+      Cada pixel guarda três números:
+      \[ \mathbf{v} = \begin{bmatrix} R \\ G \\ B \end{bmatrix}, \quad 0 \le R, G, B \le 255 \]
+      Aplicar um filtro é multiplicar \textbf{cada} vetor por uma matriz $3\times3$:
+      \[ T(\mathbf{v}) = A\,\mathbf{v} \]
+    \column{0.45\textwidth}
+      \begin{block}{Ideia da oficina}
+        Ver essa conta acontecendo, pixel a pixel, e usá-la para entender como pessoas com daltonismo enxergam.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Três módulos, uma mesma ideia}
+  \centering
+  \begin{tabular}{lll}
+    \toprule
+    Módulo & Transformação & Conceito em destaque \\
+    \midrule
+    Estúdio de Filtros & $T(\mathbf{v}) = A\mathbf{v}\ (+\,\mathbf{b})$ & propriedades, composição, $AB \ne BA$ \\
+    Simulador de Daltonismo & $\mathbf{v}' = \Phi\,\mathbf{v}$ (RGB linear) & determinante $\approx 0$, projeção \\
+    Desafio das Cores & $\Phi(\mathbf{c} + t\,\mathbf{n}) = \Phi\mathbf{c}$ & núcleo (espaço nulo) \\
+    \bottomrule
+  \end{tabular}
+  \vfill
+  {\small Tudo roda no navegador: nenhuma imagem sai do dispositivo.}
+\end{frame}
+
+% ---------------------------------------------------------------- estúdio
+\section{Estúdio de Filtros}
+
+\begin{frame}{Um filtro é uma matriz aplicada a cada pixel}
+  \centering
+  \includegraphics[height=0.6\textheight]{estudio}
+  \par\smallskip
+  {\small Sépia: $A = \begin{bmatrix} 0{,}393 & 0{,}769 & 0{,}189 \\ 0{,}349 & 0{,}686 & 0{,}168 \\ 0{,}272 & 0{,}534 & 0{,}131 \end{bmatrix}$ \quad (W3C Filter Effects)}
+\end{frame}
+
+\begin{frame}{A conta do cinza cabe numa linha}
+  O filtro cinza tem as três linhas iguais:
+  \[ A_{\text{cinza}} = \begin{bmatrix} 0{,}2126 & 0{,}7152 & 0{,}0722 \\ 0{,}2126 & 0{,}7152 & 0{,}0722 \\ 0{,}2126 & 0{,}7152 & 0{,}0722 \end{bmatrix} \]
+  Para o pixel laranja \swatch{laranja} $[255,\,128,\,0]$:
+  \[ R' = G' = B' = 0{,}2126\cdot255 + 0{,}7152\cdot128 + 0{,}0722\cdot0 = 145{,}7 \;\to\; \mathbf{146} \]
+  Resultado: \swatch{cinza146} $[146,\,146,\,146]$. \quad O inspetor de pixel mostra essa conta ao clicar na imagem.
+\end{frame}
+
+\begin{frame}{A intensidade é uma média ponderada entre ``nada'' e o filtro}
+  \[ A(t) = (1 - t)\,I + t\,A, \qquad 0 \le t \le 1 \]
+  \begin{itemize}
+    \item $t = 0$: $A(0) = I$, a imagem não muda
+    \item $t = 1$: $A(1) = A$, o filtro inteiro
+    \item no meio: combinação linear de duas matrizes, ou seja, ainda uma transformação linear
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Cinza é linear: aditividade e homogeneidade valem}
+  Com $\mathbf{u} = [100, 50, 20]$ e $\mathbf{v} = [60, 30, 10]$ (valores antes do clipping):
+  \par\medskip
+  \centering
+  \begin{tabular}{lr}
+    \toprule
+    & cada canal \\
+    \midrule
+    $T(\mathbf{u})$ & 58,46 \\
+    $T(\mathbf{v})$ & 34,93 \\
+    $T(\mathbf{u}) + T(\mathbf{v})$ & 93,39 \\
+    $T(\mathbf{u} + \mathbf{v})$ & 93,40 \\
+    \midrule
+    $2\,T(\mathbf{u})$ & 116,93 \\
+    $T(2\mathbf{u})$ & 116,93 \\
+    \bottomrule
+  \end{tabular}
+  \par\medskip
+  A aditividade \ok{} (93,39 $\times$ 93,40 é só arredondamento da exibição) e a homogeneidade também \ok.
+\end{frame}
+
+\begin{frame}{O negativo é afim: as propriedades falham por exatamente $\mathbf{b}$}
+  \begin{columns}[c]
+    \column{0.42\textwidth}
+      \[ T(\mathbf{v}) = -I\,\mathbf{v} + \begin{bmatrix} 255 \\ 255 \\ 255 \end{bmatrix} \]
+      \begin{itemize}
+        \item $T(\mathbf{0}) = \mathbf{b} \ne \mathbf{0}$
+        \item $T(\mathbf{u}) + T(\mathbf{v})$ soma $\mathbf{b}$ duas vezes
+        \item $T(\mathbf{u}+\mathbf{v})$ soma $\mathbf{b}$ uma vez
+      \end{itemize}
+      Aditividade e homogeneidade \nao.
+    \column{0.56\textwidth}
+      \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{propriedades-negativo}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{A ordem importa: $AB \ne BA$}
+  Pixel $[200,\,100,\,50]$, filtro vermelho e troca de canais (R $\leftrightarrow$ G):
+  \medskip
+  \centering
+  \begin{tabular}{lc}
+    \toprule
+    Ordem & Resultado \\
+    \midrule
+    vermelho, depois troca & $[0,\,200,\,0]$ \\
+    troca, depois vermelho & $[100,\,0,\,0]$ \\
+    \bottomrule
+  \end{tabular}
+  \par\medskip
+  O produto de matrizes \textbf{não é comutativo}, e a imagem mostra isso.
+\end{frame}
+
+\begin{frame}{$\tfrac12 I \cdot 2I = I$, mas o clipping no meio quebra a conta}
+  \begin{itemize}
+    \item Com matrizes: dobrar e depois dividir por dois dá a \textbf{identidade}
+    \item Com a imagem real, passo a passo:
+  \end{itemize}
+  \[ [200,\,100,\,50] \xrightarrow{\ 2I\ } [400 \to 255,\ 200,\ 100] \xrightarrow{\ \tfrac12 I\ } [\mathbf{128},\,100,\,50] \]
+  \begin{block}{Lição}
+    Compor transformações é multiplicar matrizes \textbf{só se} nada não linear acontecer no meio. O app conta quantos pixels da imagem divergem.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Linear, afim, linear por partes, não linear}
+  \centering
+  \small
+  \begin{tabular}{llll}
+    \toprule
+    Tipo & Forma & No ColorLab & Teste rápido \\
+    \midrule
+    Linear & $A\mathbf{v}$ & cinza, sépia, R/G/B, Machado & $T(\mathbf{0}) = \mathbf{0}$ \\
+    Afim & $A\mathbf{v} + \mathbf{b}$ & negativo & $T(\mathbf{0}) = \mathbf{b}$ \\
+    Linear por partes & uma matriz por região & tritanopia (Brettel) & aditividade falha \\
+    Não linear & sem matriz & clipping, arredondamento, gama & --- \\
+    \bottomrule
+  \end{tabular}
+  \par\bigskip
+  \normalsize
+  \begin{block}{O ``sanduíche''}
+    byte sRGB $\to$ \textit{gama} $\to$ \textbf{matriz (linear)} $\to$ \textit{clipping} $\to$ \textit{gama} $\to$ \textit{arredonda} $\to$ byte
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------------- simulador
+\section{Simulador de Daltonismo}
+
+\begin{frame}{Simular daltonismo também é multiplicar por uma matriz}
+  \begin{columns}[c]
+    \column{0.6\textwidth}
+      \includegraphics[width=\textwidth]{simulador}
+    \column{0.38\textwidth}
+      \begin{itemize}
+        \item Protanopia e deuteranopia: Machado, Oliveira \& Fernandes (2009)
+        \item Severidade de 0\% a 100\%, interpolando as matrizes publicadas
+        \item Aplicado em \textbf{RGB linear}
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Na dicromacia, $\det \Phi \approx 0$: o espaço de cores vira um plano}
+  \[ \Phi_{\text{protan}} = \begin{bmatrix} 0{,}152286 & 1{,}052583 & -0{,}204868 \\ 0{,}114503 & 0{,}786281 & 0{,}099216 \\ -0{,}003882 & -0{,}048116 & 1{,}051998 \end{bmatrix} \]
+  \begin{itemize}
+    \item $\det \Phi_{\text{protan}}(100\%) = -1{,}4 \times 10^{-7}$: duas cores diferentes podem cair no mesmo ponto
+    \item $\det \Phi_{\text{protan}}(50\%) = 0{,}332$: anomalia parcial, a matriz ainda é invertível
+    \item Por que não exatamente 0? Os coeficientes foram publicados com 6 casas decimais
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Ignorar a gama muda o resultado: o modelo exige RGB linear}
+  Vermelho puro \swatch{red255} $[255,\,0,\,0]$ com protanopia:
+  \bigskip
+  \begin{columns}[t]
+    \column{0.45\textwidth}
+      \begin{block}{Correto (RGB linear)}
+        \centering \swatch{protOk} \ $[109,\,95,\,0]$
+      \end{block}
+    \column{0.45\textwidth}
+      \begin{block}{Errado (direto em 0--255)}
+        \centering \swatch{protBad} \ $[39,\,29,\,0]$
+      \end{block}
+  \end{columns}
+  \bigskip
+  Os números do arquivo não são proporcionais à luz da tela. A matriz de Machado é linear \textbf{na luz}, então é preciso decodificar a gama antes.
+\end{frame}
+
+\begin{frame}{O semáforo perde 83\% do contraste na deuteranopia}
+  \centering
+  \begin{tabular}{lccc}
+    \toprule
+    & Vermelho & Verde & $\Delta E^*_{ab}$ \\
+    \midrule
+    Visão típica & \swatch{semR} & \swatch{semG} & 121,5 \\
+    Deuteranopia & \swatch{semRd} & \swatch{semGd} & 20,4 \\
+    \bottomrule
+  \end{tabular}
+  \par\bigskip
+  $\Delta E$ é a distância euclidiana entre as cores no espaço CIELAB, ou seja, a norma de um vetor.
+  \par\medskip
+  Por isso o semáforo também usa \textbf{posição}, e não só cor.
+\end{frame}
+
+\begin{frame}{Tritanopia: duas matrizes, escolhidas pelo lado de um plano}
+  \begin{itemize}
+    \item Os autores de Machado avisam: o modelo deles não serve para tritanopia
+    \item Usamos Brettel, Viénot \& Mollon (1997): projeção em \textbf{dois meios-planos}
+    \item Cada pixel usa uma das duas matrizes, conforme o sinal de $\mathbf{n}\cdot\mathbf{v}$
+  \end{itemize}
+  \begin{block}{Linear por partes}
+    Homogeneidade vale para $k \ge 0$; aditividade falha quando $\mathbf{u}$ e $\mathbf{v}$ caem em lados diferentes. \\
+    Exemplo: \swatch{red255} $[255,0,0] \to$ \swatch{tritRed} $[255,0,76]$.
+  \end{block}
+\end{frame}
+
+% ---------------------------------------------------------------- desafio
+\section{Desafio das Cores}
+
+\begin{frame}{Figura e fundo diferem por um vetor do núcleo de $\Phi$}
+  \begin{columns}[c]
+    \column{0.3\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{placa-deutan-normal}\\
+      {\small visão típica: $\Delta E = 52$}
+    \column{0.3\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{placa-deutan-simulada}\\
+      {\small deuteranopia: $\Delta E = 0{,}1$}
+    \column{0.36\textwidth}
+      \[ \Phi\,\mathbf{n} = \mathbf{0} \;\Rightarrow\; \Phi(\mathbf{c} + t\,\mathbf{n}) = \Phi\mathbf{c} \]
+      \begin{itemize}
+        \small
+        \item $\mathbf{n}$ = produto vetorial de duas linhas de $\Phi$
+        \item figura e fundo: $\mathbf{c}$ e $\mathbf{c} + t\mathbf{n}$
+        \item brilho quase igual: $|\Delta L| \le 5$
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Atividade: qual número você vê?}
+  \begin{enumerate}
+    \item Projetamos uma placa gerada na hora
+    \item Todos votam levantando a mão
+    \item Revelamos a resposta e ligamos a visão simulada: o número some
+  \end{enumerate}
+  \bigskip
+  \begin{alertblock}{Atenção}
+    O projetor não é calibrado. O resultado aqui \textbf{não diz nada} sobre a visão de ninguém.
+  \end{alertblock}
+  \medskip
+  Quer tentar no celular? \texttt{colorlab-edu.pages.dev}
+\end{frame}
+
+% ---------------------------------------------------------------- fechamento
+\section{Encerramento}
+
+\begin{frame}{O que o ColorLab não é}
+  \begin{itemize}
+    \item \textbf{Não é diagnóstico.} Cores dependem da tela, do brilho e do ambiente; os níveis do desafio são parâmetros de projeto, não valores clínicos
+    \item \textbf{Não reproduz a experiência de cada pessoa.} Os modelos descrevem um observador médio e mostram quais cores se confundem
+    \item \textbf{$\Delta E$76 é simples.} Fórmulas mais novas (CIEDE2000) são mais precisas para diferenças pequenas
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Como sabemos que as contas estão certas}
+  \begin{itemize}
+    \item 69 testes automáticos do núcleo matemático, com casos calculados de forma independente e testes de propriedade com vetores aleatórios
+    \item O inspetor de pixel e a imagem inteira usam a mesma função, e um teste garante que dão o mesmo resultado
+    \item Testes no navegador (Chromium, Firefox, WebKit e celular) comparam o pixel na tela com a conta feita pelo próprio teste
+    \item Acessibilidade verificada com axe-core (WCAG A/AA), nos temas claro e escuro
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \centering
+  \vfill
+  {\Large Matriz linear no meio, gama e clipping por fora.}
+  \par\bigskip
+  {\large Perguntas?}
+  \par\bigskip
+  \texttt{colorlab-edu.pages.dev} \quad $\cdot$ \quad \texttt{github.com/LucianoBarral/ColorLab}
+  \vfill
+\end{frame}
+
+\appendix
+
+\begin{frame}{Referências}
+  \small
+  \begin{itemize}
+    \item MACHADO, G. M.; OLIVEIRA, M. M.; FERNANDES, L. A. F. A physiologically-based model for simulation of color vision deficiency. \textit{IEEE TVCG}, v. 15, n. 6, p. 1291--1298, 2009.
+    \item BRETTEL, H.; VIÉNOT, F.; MOLLON, J. D. Computerized simulation of color appearance for dichromats. \textit{JOSA A}, v. 14, n. 10, p. 2647--2655, 1997.
+    \item SMITH, V. C.; POKORNY, J. Funções de cone 2° (1975), via CVRL.
+    \item W3C. \textit{Filter Effects Module Level 1}; \textit{CSS Color Module Level 4}.
+  \end{itemize}
+\end{frame}
+
+\end{document}

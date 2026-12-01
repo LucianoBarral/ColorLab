@@ -5,6 +5,7 @@
 > Todos os valores numéricos deste roteiro foram calculados com as funções do próprio núcleo do ColorLab (`src/core`) nesta data. Eles são os mesmos que aparecem na tela durante a demonstração.
 
 **Site:** https://colorlab-edu.pages.dev
+**Slides:** [`slides/ColorLab-apresentacao.pdf`](slides/ColorLab-apresentacao.pdf) (22 slides, Beamer; fonte em [`slides/colorlab-slides.tex`](slides/colorlab-slides.tex), compilada no Oleafly com XeTeX)
 
 ---
 
