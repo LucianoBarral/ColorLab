@@ -13,3 +13,4 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 .playwright-mcp/
+*.tsbuildinfo
