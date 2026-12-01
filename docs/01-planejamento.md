@@ -313,7 +313,7 @@ Tablet/celular: empilhamento vertical (imagem → controles → matriz → expli
 
 - **Plataforma:** Cloudflare Pages (https://colorlab-edu.pages.dev), via GitHub Actions + `wrangler pages deploy`, disparado a cada push na `main` **somente se checagem de tipos, testes unitários e testes de navegador (Chromium) passarem**.
 - **Base path:** `/` (site na raiz de colorlab-edu.pages.dev); rotas por `#hash` (sem problema de 404 em atualização de página).
-- **Offline:** PWA (service worker) + `npm run build && npm run preview` documentado para uso sem internet.
+- **Offline:** `npm run build && npm run preview` documentado para uso sem internet. *(O PWA com service worker previsto aqui não foi implementado; ver INTENT em [05-apresentacao.md](05-apresentacao.md).)*
 - **Repositório privado:** resolvido na Etapa 5 publicando no Cloudflare Pages, que aceita repositório privado; o código continua em `LucianoBarral/ColorLab`.
 - **Segurança:** Content-Security-Policy via `<meta>` (sem scripts externos, sem `eval`), nenhuma requisição de rede em tempo de execução.
 

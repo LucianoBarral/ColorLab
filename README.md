@@ -130,6 +130,7 @@ Vite 8 · React 19 · TypeScript 7 · Canvas 2D + Typed Arrays · Web Worker · 
 | [02 — Fundamentação matemática](docs/02-fundamentacao-matematica.md) | Matrizes, pipeline de cor, decisões `INTENT` e casos de teste |
 | [03 — Referências](docs/03-referencias.md) | Fontes consultadas e o que foi usado de cada uma |
 | [04 — Testes](docs/04-testes.md) | Resultados, medidas de desempenho e limitações |
+| [05 — Apresentação](docs/05-apresentacao.md) | Roteiro da oficina (15–30 min), exemplos com valores reais, atividades e perguntas do professor |
 | [Dados](docs/data/) | Matrizes de Machado (2009) e coeficientes de Brettel (1997) em JSON |
 
 ## Status do projeto
@@ -141,12 +142,16 @@ Vite 8 · React 19 · TypeScript 7 · Canvas 2D + Typed Arrays · Web Worker · 
 | 3. Desenvolvimento | ✅ Concluída |
 | 4. Integração e testes | ✅ Concluída |
 | 5. Publicação | ✅ Concluída |
-| 6. Preparação para a apresentação | ⚪ Não iniciada |
+| 6. Preparação para a apresentação | 🟡 Concluída, aguardando aprovação |
 
 ## Equipe
 
 - Luciano Barral ([@LucianoBarral](https://github.com/LucianoBarral))
 - Guilherme Pires ([@guiwz333](https://github.com/guiwz333))
+
+## Licença
+
+[MIT](LICENSE) © 2026 Luciano Barral e Guilherme Pires. Os dados de Machado et al. (2009) e de Brettel et al. (1997) em `docs/data/` são reproduzidos das publicações originais, com a fonte citada.
 
 ## Referências principais
 
