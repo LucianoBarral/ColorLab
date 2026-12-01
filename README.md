@@ -131,7 +131,7 @@ Vite 8 · React 19 · TypeScript 7 · Canvas 2D + Typed Arrays · Web Worker · 
 | [03 — Referências](docs/03-referencias.md) | Fontes consultadas e o que foi usado de cada uma |
 | [04 — Testes](docs/04-testes.md) | Resultados, medidas de desempenho e limitações |
 | [05 — Apresentação](docs/05-apresentacao.md) | Roteiro da oficina (15–30 min), exemplos com valores reais, atividades e perguntas do professor |
-| [Slides (PDF)](docs/slides/ColorLab-apresentacao.pdf) | 22 slides em Beamer para a oficina de 30 min; fonte em [`docs/slides/colorlab-slides.tex`](docs/slides/colorlab-slides.tex) |
+| [Slides (PDF)](docs/slides/ColorLab-apresentacao.pdf) | 26 páginas em Beamer (22 slides + 4 divisórias) para a oficina de 30 min; fonte em [`docs/slides/colorlab-slides.tex`](docs/slides/colorlab-slides.tex) |
 | [Dados](docs/data/) | Matrizes de Machado (2009) e coeficientes de Brettel (1997) em JSON |
 
 ## Status do projeto

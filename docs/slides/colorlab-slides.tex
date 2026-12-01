@@ -1,31 +1,107 @@
 % ColorLab — slides da oficina (30 min). Roteiro completo: docs/05-apresentacao.md no repositório.
 % Todos os números foram calculados com o núcleo do ColorLab (src/core) e conferem com o que o app mostra.
-\documentclass[aspectratio=169,11pt]{beamer}
+\documentclass[aspectratio=169,10pt]{beamer}
 
-\usetheme{Madrid}
 \usepackage[brazil]{babel}
+\usepackage{fontspec}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{tikz}
+\usetikzlibrary{calc}
 \graphicspath{{../figures/}{figures/}{../img/}}
 
-% Cores do ColorLab (accent #3b4bd8)
-\definecolor{clAccent}{RGB}{59,75,216}
-\definecolor{clSoft}{RGB}{231,233,251}
+% ---------------------------------------------------------------- tipografia
+% Segoe UI quando existir (Windows); senão, a fonte padrão do Beamer.
+\IfFontExistsTF{Segoe UI}{%
+  \setsansfont{Segoe UI}[BoldFont={Segoe UI Semibold}]%
+}{}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=0.95]}{}
+\usefonttheme{professionalfonts}
+\usefonttheme[onlymath]{serif}
+
+% ---------------------------------------------------------------- cores (as mesmas do app)
+\definecolor{clAccent}{RGB}{59,75,216}   % --accent
+\definecolor{clSoft}{RGB}{238,240,252}
 \definecolor{clInk}{RGB}{24,24,27}
+\definecolor{clMuted}{RGB}{107,107,118}
+\definecolor{clLine}{RGB}{228,228,234}
 \definecolor{clOk}{RGB}{22,128,61}
 \definecolor{clBad}{RGB}{190,30,45}
-\usecolortheme[named=clAccent]{structure}
-\setbeamercolor{block title}{bg=clAccent,fg=white}
-\setbeamercolor{block body}{bg=clSoft,fg=clInk}
-\setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{footline}[frame number]
-\setbeamertemplate{itemize items}[circle]
+\definecolor{clR}{RGB}{229,72,77}
+\definecolor{clG}{RGB}{48,164,108}
+\definecolor{clB}{RGB}{62,99,221}
 
-\newcommand{\swatch}[1]{\tikz[baseline=-0.6ex]\fill[#1,draw=black!40] (0,-0.2) rectangle (0.9,0.45);}
+% ---------------------------------------------------------------- tema próprio
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=clInk,bg=white}
+\setbeamercolor{structure}{fg=clAccent}
+\setbeamercolor{alerted text}{fg=clBad}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamercolor{frametitle}{fg=clInk}
+
+% faixa R/G/B no topo, rótulo da seção e título alinhado à esquerda
+\setbeamertemplate{frametitle}{%
+  \vskip1.1em
+  \ifnum\value{section}>0
+    {\usebeamerfont{normal text}\footnotesize\bfseries\color{clAccent}\MakeUppercase{\insertsection}\par}\vskip0.25em
+  \fi
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}
+  \vskip0.6em
+}
+\setbeamertemplate{headline}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[clR] (current page.north west) rectangle ($(current page.north west)+(\paperwidth/3,-3pt)$);
+    \fill[clG] ($(current page.north west)+(\paperwidth/3,0)$) rectangle ($(current page.north west)+(2\paperwidth/3,-3pt)$);
+    \fill[clB] ($(current page.north west)+(2\paperwidth/3,0)$) rectangle ($(current page.north east)+(0,-3pt)$);
+  \end{tikzpicture}%
+}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to\paperwidth{%
+    \hskip1.6em{\scriptsize\color{clMuted}\textbf{ColorLab}\ \ ·\ \ Transformações lineares e percepção das cores}%
+    \hfill{\scriptsize\color{clMuted}\insertframenumber\,/\,\inserttotalframenumber}\hskip1.6em}%
+  \vskip1.1em
+}
+\setbeamersize{text margin left=1.6em,text margin right=1.6em}
+
+% listas
+\setbeamertemplate{itemize item}{\tikz[baseline=-0.55ex]\fill[clAccent] (0,0) circle (2.2pt);}
+\setbeamertemplate{itemize subitem}{\tikz[baseline=-0.55ex]\draw[clAccent] (0,0) circle (1.8pt);}
+\setbeamertemplate{enumerate item}{\tikz[baseline=-0.65ex]{\fill[clAccent] (0,0) circle (6pt);\node[white,font=\scriptsize\bfseries] at (0,0) {\insertenumlabel};}}
+\setlength{\leftmargini}{1.4em}
+
+% blocos: fundo suave, sem sombra, título colorido
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{fg=clAccent,bg=clSoft}
+\setbeamercolor{block body}{fg=clInk,bg=clSoft}
+\setbeamerfont{block title}{series=\bfseries,size=\small}
+\setbeamercolor{block title alerted}{fg=clBad,bg=clBad!8}
+\setbeamercolor{block body alerted}{fg=clInk,bg=clBad!8}
+
+% tabelas com respiro
+\renewcommand{\arraystretch}{1.25}
+
+% divisórias de seção
+\AtBeginSection[]{%
+  \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[clAccent] (current page.south west) rectangle (current page.north east);
+      \fill[clR] ($(current page.south west)+(1.6em,3.2cm)$) rectangle ++(1.1cm,0.16cm);
+      \fill[clG] ($(current page.south west)+(1.6em,3.2cm)+(1.25cm,0)$) rectangle ++(1.1cm,0.16cm);
+      \fill[clB!40] ($(current page.south west)+(1.6em,3.2cm)+(2.5cm,0)$) rectangle ++(1.1cm,0.16cm);
+      \node[anchor=south west,white,font=\small\bfseries,inner sep=0] at ($(current page.south west)+(1.6em,2.45cm)$)
+        {\MakeUppercase{Parte \insertsectionnumber}};
+      \node[anchor=south west,white,font=\fontsize{30}{34}\selectfont\bfseries,inner sep=0] at ($(current page.south west)+(1.6em,1.2cm)$)
+        {\insertsectionhead};
+    \end{tikzpicture}
+  \end{frame}
+}
+
+% ---------------------------------------------------------------- utilidades
+\newcommand{\swatch}[1]{\tikz[baseline=-0.6ex]\fill[#1,draw=black!25,rounded corners=1.5pt] (0,-0.2) rectangle (0.9,0.45);}
 \newcommand{\ok}{\textcolor{clOk}{\textbf{vale}}}
 \newcommand{\nao}{\textcolor{clBad}{\textbf{não vale}}}
+\newcommand{\muted}[1]{{\color{clMuted}#1}}
 
 % Cores dos exemplos (valores reais do app)
 \definecolor{semR}{RGB}{220,40,40}
@@ -39,16 +115,39 @@
 \definecolor{laranja}{RGB}{255,128,0}
 \definecolor{cinza146}{RGB}{146,146,146}
 
-\title[ColorLab]{ColorLab}
+\title{ColorLab}
 \subtitle{Cada pixel é um vetor, cada filtro é uma matriz}
-\author[Barral e Pires]{Luciano Barral \and Guilherme Pires}
-\institute{Laboratório de Transformações Lineares e Percepção das Cores}
-\date{\texttt{colorlab-edu.pages.dev}}
+\date{}
 
 \begin{document}
 
-\begin{frame}
-  \titlepage
+% ---------------------------------------------------------------- capa
+\begin{frame}[plain,noframenumbering]
+  \begin{tikzpicture}[remember picture,overlay]
+    % três luzes R, G, B se SOMANDO (mistura aditiva de verdade: R+G = amarelo, R+G+B = branco)
+    \begin{scope}[shift={($(current page.east)+(-3.4cm,0.05cm)$)}]
+      \fill[clInk,rounded corners=10pt] (-2.4cm,-2.35cm) rectangle (2.4cm,2.45cm);
+      \def\cR{(90:0.8cm) circle (1.3cm)}
+      \def\cG{(210:0.8cm) circle (1.3cm)}
+      \def\cB{(330:0.8cm) circle (1.3cm)}
+      \fill[red] \cR; \fill[green] \cG; \fill[blue] \cB;
+      \begin{scope}\clip \cR; \fill[yellow] \cG; \end{scope}
+      \begin{scope}\clip \cR; \fill[magenta] \cB; \end{scope}
+      \begin{scope}\clip \cG; \fill[cyan] \cB; \end{scope}
+      \begin{scope}\clip \cR; \clip \cG; \fill[white] \cB; \end{scope}
+    \end{scope}
+    \fill[clR] (current page.north west) rectangle ($(current page.north west)+(\paperwidth/3,-5pt)$);
+    \fill[clG] ($(current page.north west)+(\paperwidth/3,0)$) rectangle ($(current page.north west)+(2\paperwidth/3,-5pt)$);
+    \fill[clB] ($(current page.north west)+(2\paperwidth/3,0)$) rectangle ($(current page.north east)+(0,-5pt)$);
+    \node[anchor=west,align=left,inner sep=0] at ($(current page.west)+(1.6em,0.2cm)$) {%
+      {\small\bfseries\color{clAccent}\MakeUppercase{Oficina de álgebra linear}}\\[0.5em]
+      {\fontsize{46}{50}\selectfont\bfseries\color{clInk}ColorLab}\\[0.6em]
+      {\Large\color{clInk}Cada pixel é um vetor,}\\[0.15em]
+      {\Large\color{clInk}cada filtro é uma matriz}\\[1.4em]
+      {\small\color{clMuted}Laboratório de Transformações Lineares e Percepção das Cores}\\[0.3em]
+      {\small\ttfamily\color{clAccent}colorlab-edu.pages.dev}
+    };
+  \end{tikzpicture}
 \end{frame}
 
 % ---------------------------------------------------------------- abertura
@@ -86,7 +185,7 @@
 
 \begin{frame}{Um filtro é uma matriz aplicada a cada pixel}
   \centering
-  \includegraphics[height=0.6\textheight]{estudio}
+  \includegraphics[height=0.5\textheight]{estudio}
   \par\smallskip
   {\small Sépia: $A = \begin{bmatrix} 0{,}393 & 0{,}769 & 0{,}189 \\ 0{,}349 & 0{,}686 & 0{,}168 \\ 0{,}272 & 0{,}534 & 0{,}131 \end{bmatrix}$ \quad (W3C Filter Effects)}
 \end{frame}
@@ -140,7 +239,7 @@
       \end{itemize}
       Aditividade e homogeneidade \nao.
     \column{0.56\textwidth}
-      \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{propriedades-negativo}
+      \includegraphics[width=\textwidth,height=0.66\textheight,keepaspectratio]{propriedades-negativo}
   \end{columns}
 \end{frame}
 
@@ -319,15 +418,19 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}
-  \centering
-  \vfill
-  {\Large Matriz linear no meio, gama e clipping por fora.}
-  \par\bigskip
-  {\large Perguntas?}
-  \par\bigskip
-  \texttt{colorlab-edu.pages.dev} \quad $\cdot$ \quad \texttt{github.com/LucianoBarral/ColorLab}
-  \vfill
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[clAccent] (current page.south west) rectangle (current page.north east);
+    \fill[clR] ($(current page.south west)+(1.6em,5.6cm)$) rectangle ++(1.1cm,0.16cm);
+    \fill[clG] ($(current page.south west)+(1.6em,5.6cm)+(1.25cm,0)$) rectangle ++(1.1cm,0.16cm);
+    \fill[clB!40] ($(current page.south west)+(1.6em,5.6cm)+(2.5cm,0)$) rectangle ++(1.1cm,0.16cm);
+    \node[anchor=north west,align=left,white,inner sep=0] at ($(current page.south west)+(1.6em,5.1cm)$) {%
+      {\Large Matriz linear no meio,}\\[0.2em]
+      {\Large gama e clipping por fora.}\\[1.2em]
+      {\fontsize{34}{38}\selectfont\bfseries Perguntas?}\\[1.2em]
+      {\ttfamily colorlab-edu.pages.dev}
+    };
+  \end{tikzpicture}
 \end{frame}
 
 \appendix
