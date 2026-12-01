@@ -22,7 +22,9 @@ e como modelos científicos simulam a visão de pessoas com daltonismo.
 
 Cada pixel é um vetor de cor **v** = [R, G, B]ᵀ. Um filtro é uma transformação
 
-$$T(\mathbf{v}) = A\,\mathbf{v} + \mathbf{b}$$
+```math
+T(\mathbf{v}) = A\mathbf{v} + \mathbf{b}
+```
 
 - com **b = 0** é **linear** (cinza, sépia, simulações de daltonismo);
 - com **b ≠ 0** é **afim**, como o negativo: T(v) = −I·v + [255, 255, 255]ᵀ.
